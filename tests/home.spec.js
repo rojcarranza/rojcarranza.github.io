@@ -40,6 +40,23 @@ test("a visit asks no other site for anything, and every file is found", async (
   expect(missing).toEqual([]);
 });
 
+test("each picture loads, in a smaller file on a phone", async ({ page }) => {
+  for (const [width, files] of [
+    [390, ["portrait.png", "hackathon-640.webp", "room-640.webp"]],
+    [1440, ["portrait.png", "hackathon-800.webp", "room-800.webp"]],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const loaded = [];
+    for (const picture of await page.locator("img").all()) {
+      await picture.scrollIntoViewIfNeeded();
+      // decode() waits for the file, and fails when it is missing or broken.
+      loaded.push(await picture.evaluate((img) => img.decode().then(() => img.currentSrc.split("/").pop())));
+    }
+    expect(loaded, `${width} pixels wide`).toEqual(files);
+  }
+});
+
 test.describe("with scripts off", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -50,6 +67,7 @@ test.describe("with scripts off", () => {
       ["experience", "Zeenoh"],
       ["skills", "Spring Boot"],
       ["education", "Bachelor of Science"],
+      ["pictures", "The 2023 hackathon finals"],
       ["contact", "Message me on LinkedIn"],
     ]) {
       await page.getByRole("navigation").getByRole("link", { name }).click();
