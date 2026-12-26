@@ -2,6 +2,7 @@
 
 Status: approved 2026-12-26
 Size: small
+Implemented in 1.0.0
 
 A personal website that works as Roj Carranza's CV: experience, skills and certificates.
 Projects and a blog for technical articles come after it.
