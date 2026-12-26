@@ -509,7 +509,7 @@ dt {
   }
 
   .pane {
-    padding: 9pt 0;
+    padding: 7pt 0;
   }
 
   #whoami {
@@ -617,7 +617,7 @@ dt {
   }
 
   .job + .job {
-    margin-top: 9pt;
+    margin-top: 7pt;
   }
 
   .job ul {
