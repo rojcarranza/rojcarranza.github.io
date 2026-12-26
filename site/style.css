@@ -229,6 +229,12 @@ h1 {
   gap: 44px;
 }
 
+/* These sections sit inside a pane, so a menu jump would skip its padding. */
+.stack > section,
+.trio > section {
+  scroll-margin-top: 28px;
+}
+
 .trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
