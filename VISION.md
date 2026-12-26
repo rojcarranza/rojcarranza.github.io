@@ -3,14 +3,14 @@
 Status: draft
 Size: small
 
-A personal website that shows Roj Carranza's professional software work and experience, with a blog for technical articles.
+A personal website that works as Roj Carranza's CV: experience, skills, certificates and pictures from work.
+Projects and a blog for technical articles come after it.
 
 ## Problem
 
 Someone who wants to know Roj's work has to piece the picture together.
 LinkedIn lists the roles and hides the profile from people who are signed out.
-GitHub lists every repository, and does not say which ones to read first or what each one shows.
-No place holds technical articles yet.
+GitHub lists every repository, and says nothing about the career behind them.
 
 People solve this today in three ways, and each misses something:
 
@@ -22,25 +22,25 @@ People solve this today in three ways, and each misses something:
 
 - People who may want to work with Roj and take a few minutes to decide whether to write.
 - Engineers and technical leads who want to see how Roj thinks and builds.
-- Readers of a technical article who then want to know who wrote it.
 
 ## Why now
 
-The public projects now have releases, documents and measured results worth showing.
+Twelve years of work, from first engineer role to leading more than 100 engineers, are spread over one long profile and its posts.
 There is no single page to send someone who asks about them.
 
 ## Appetite
 
-One small first version: the pages in the agreed wireframe and one article.
+One small first version: the CV in the agreed wireframe.
+The featured projects wait until Roj calls them ready.
 Anything that would delay that version waits for a later one.
 
 ## Principles
 
-- **We choose proof over claims.** A skill or result links to the work that shows it. A number appears only where a project measured it.
-- **We choose a few projects over all of them.** Each featured project says what the problem was, what was built and what came of it.
+- **We choose proof over claims.** A skill sits beside the job it was used in. A number appears only where Roj's own profile states it.
+- **We choose a short CV over a complete one.** Each job says what came of it, and older course certificates stay out.
 - **We choose reading over effects.** A page works without scripts, and nothing moves unless it helps the reader.
 - **We choose already public over interesting.** A fact that is not public yet goes on the site only after Roj says yes to the exact words.
-- **We choose our own design over a familiar one.** Other sites inspire what a page answers, never its code, text, layout or artwork.
+- **We choose our own look on a proven layout.** The arrangement may follow a site we credit, never its code, colors, text or artwork.
 
 ## Never
 
@@ -48,6 +48,7 @@ Anything that would delay that version waits for a later one.
 - Private projects or an employer's confidential work, because they are not Roj's alone to show.
 - Visitor tracking, advertising or a sign-in, because no visitor needs them to read the site.
 - Text published in Roj's name that Roj has not read and approved.
+- A close picture of colleagues who have not agreed to be on the site.
 
 ## Success signal
 
@@ -62,9 +63,10 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 
 - [ ] The site is live at `https://rojcarranza.github.io` over HTTPS.
 - [ ] [NEEDS CLARIFICATION: which wireframe layout is agreed, and which approved design draft it follows]
-- [ ] [NEEDS CLARIFICATION: which projects are featured]
-- [ ] The about text, experience and skills match Roj's LinkedIn profile, in words Roj has approved.
-- [ ] [NEEDS CLARIFICATION: the topic of the first article] It is live, and an RSS feed lists it.
+- [ ] The experience, skills, education, certificates and awards match Roj's LinkedIn profile, in words Roj has approved.
+- [ ] Every picture was already public in Roj's own posts or profile, and has a text description.
+- [ ] The CV saves as a PDF that reads well on paper.
+- [ ] [NEEDS CLARIFICATION: whether the first article is part of this version or follows it]
 - [ ] [NEEDS CLARIFICATION: how the contact part invites people, and whether it shows an email address]
 - [ ] Every page scores at least 95 in Lighthouse for performance, accessibility, best practices and search, on the phone setting.
 - [ ] Every page can be used by keyboard alone, has no accessibility fault that axe finds, and has text contrast of at least 4.5 to 1.
@@ -81,7 +83,7 @@ None: the site is a set of fixed pages with no accounts, saved data, amounts or 
 | Done | # | Piece | Needs | Rules | Check | Done when |
 |---|---|---|---|---|---|---|
 | [ ] | 1 | An empty home page in the approved design, built and put online by GitHub | - | none | The site's build and page checks on the pull request | The home page is live at its address |
-| [ ] | 2 | Work: the featured projects, each with its own page | 1 | none | The same checks, and every link answers | A visitor can go from the home page to each project and its code |
-| [ ] | 3 | About, experience, skills and contact | 1 | none | The same checks, and Roj's yes to the words | A visitor can read the career and knows how to write |
-| [ ] | 4 | Writing: the article list, the first article and the RSS feed | 1 | none | The same checks, and the feed is valid | The first article is live and listed |
+| [ ] | 2 | The CV: experience, skills, education, certificates and contact | 1 | none | The same checks, and Roj's yes to the words | A visitor can read the whole career and knows how to write |
+| [ ] | 3 | The pictures, with descriptions, sized for phone and computer | 2 | none | The same checks, and Roj's yes to each picture | The pictures load fast and none shows a colleague up close |
+| [ ] | 4 | The PDF version of the CV | 2 | none | The PDF is opened and read page by page | A visitor can save the CV and print it |
 | [ ] | 5 | The last look: speed, keyboard, phone and computer, wrong addresses | 2, 3, 4 | none | Lighthouse, axe and a look in three browsers | Every line under "Done when" is ticked |
