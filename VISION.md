@@ -3,7 +3,7 @@
 Status: approved 2026-12-26
 Size: small
 
-A personal website that works as Roj Carranza's CV: experience, skills, certificates and pictures from work.
+A personal website that works as Roj Carranza's CV: experience, skills and certificates.
 Projects and a blog for technical articles come after it.
 
 ## Problem
@@ -38,11 +38,11 @@ Anything that would delay that version waits for a later one.
 
 ## Principles
 
-- **We choose proof over claims.** A skill sits beside the job it was used in. A number appears only where Roj's own profile and CV back it.
+- **We choose proof over claims.** A certificate leads to its public record where Roj has the link. A number appears only where Roj's own profile and CV back it.
 - **We choose a short CV over a complete one.** Each job says what came of it, and older course certificates stay out.
 - **We choose reading over effects.** The terminal is a look, not a hurdle: every section is plain text on one page, it works without scripts, and nothing keeps moving.
 - **We choose already public over interesting.** A fact that is not public yet goes on the site only after Roj says yes to the exact words.
-- **We choose our own look on a proven layout.** The arrangement may follow a site we credit, never its code, colors, text or artwork.
+- **We choose our own look on a proven layout.** The arrangement may follow another site, never its code, colors, text or artwork.
 
 ## Never
 
@@ -64,15 +64,15 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 ## Done when
 
 - [x] The site is live at `https://rojcarranza.github.io` over HTTPS.
-- [x] The page follows the agreed layout: a portrait beside the job title, a row of key numbers, then experience beside skills, with a credit to [jinholee.is-a.dev](https://jinholee.is-a.dev/), whose arrangement it follows.
+- [x] The page follows the agreed layout: a portrait beside the job title, the certificates in AI and cloud, a row of key numbers, then experience beside skills.
 - [x] The page has the look of a terminal session, as in the design draft Roj picked: amber text on near-black, one fixed-width font, the portrait drawn in amber dots, the menu as a bar of numbered windows, and a command as the heading of each section.
 - [x] A prompt at the end takes `help`, the name of a section and `clear`, and answers any other word with a hint. It is an extra: with scripts off, it is not shown and everything else still works.
 - [ ] Every page is in English and says so in its code.
-- [x] The experience, skills, education, certificates and awards come from Roj's LinkedIn profile and CV, without the older course certificates, in words Roj has approved.
+- [x] The experience, skills, education and certificates come from Roj's LinkedIn profile, CV and own words, without the older course certificates, in words Roj has approved.
 - [x] Every picture was already public in Roj's own posts or profile, and has a text description.
 - [x] The CV saves as a PDF that reads well on paper.
 - [x] The site links to [Roj's LinkedIn profile](https://www.linkedin.com/in/rojcarranza/) and [GitHub account](https://github.com/rojcarranza), and both lead to the right account.
-- [x] The contact part invites people to send Roj a message on LinkedIn, and shows no email address.
+- [x] The contact part invites people to send Roj a message on LinkedIn or by email, and the address Roj chose is the only email address on the site.
 - [x] The current job is described by the kind of work and the tools, and names no internal system.
 - [ ] The CV page scores at least 95 in Lighthouse for performance, accessibility, best practices and search, on the phone setting.
 - [ ] Every page can be used by keyboard alone, has no accessibility fault that axe finds, and has text contrast of at least 4.5 to 1.
@@ -96,4 +96,5 @@ Roj hands them to whoever builds the site, and each goes online only after Roj's
 | [x] | 3 | The portrait and the pictures from work, with descriptions, sized for phone and computer | 2 | none | The same checks, and Roj's yes to each picture | The pictures load fast, and none shows a colleague up close who has not agreed |
 | [x] | 4 | The PDF version of the CV | 2 | none | The PDF is opened and read page by page | A visitor can save the CV and print it |
 | [x] | 5 | The prompt at the end, and the page for a wrong address | 2 | none | The same checks, each command typed once, and one visit with scripts off | A visitor can type a section's name and land there, and a wrong address leads back to the CV |
-| [ ] | 6 | The last look: speed, keyboard, phone and computer | 2, 3, 4, 5 | none | Lighthouse, axe and a look in three browsers | Every line under "Done when" is ticked |
+| [x] | 7 | A headline and profile that cover DevOps and AI, the certificates near the top with links to their records, an email address, and a shorter page: no layout credit, awards, tools under each job or pictures from work | 2, 4, 5 | none | The same checks, and Roj's yes to the words | A visitor sees at once that Roj builds software, pipelines and AI workflows, and can write by email |
+| [ ] | 6 | The last look: speed, keyboard, phone and computer | 2, 3, 4, 5, 7 | none | Lighthouse, axe and a look in three browsers | Every line under "Done when" is ticked |

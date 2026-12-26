@@ -50,22 +50,15 @@ test("a visit asks no other site for anything, and every file is found", async (
   expect(missing).toEqual([]);
 });
 
-test("each picture loads, in a smaller file on a phone", async ({ page }) => {
-  for (const [width, files] of [
-    [390, ["portrait.png", "hackathon-640.webp", "room-640.webp"]],
-    [1440, ["portrait.png", "hackathon-800.webp", "room-800.webp"]],
-  ]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const loaded = [];
-    for (const picture of await page.locator("img").all()) {
-      await picture.scrollIntoViewIfNeeded();
-      // A missing or broken file keeps a width of 0. Firefox rejects decode() before a lazy picture starts to load.
-      await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
-      loaded.push(await picture.evaluate((img) => img.currentSrc.split("/").pop()));
-    }
-    expect(loaded, `${width} pixels wide`).toEqual(files);
+test("each picture loads", async ({ page }) => {
+  await page.goto("/");
+  const loaded = [];
+  for (const picture of await page.locator("img").all()) {
+    // A missing or broken file keeps a width of 0.
+    await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    loaded.push(await picture.evaluate((img) => img.currentSrc.split("/").pop()));
   }
+  expect(loaded).toEqual(["portrait.png"]);
 });
 
 test.describe("with scripts off", () => {
@@ -74,11 +67,10 @@ test.describe("with scripts off", () => {
   test("the whole CV still shows, and each menu link leads to its section", async ({ page }) => {
     await page.goto("/");
     for (const [name, words] of [
-      ["whoami", "Senior Software Engineer"],
+      ["whoami", "Senior Software, DevOps and AI Engineer"],
       ["experience", "Zeenoh"],
       ["skills", "Spring Boot"],
       ["education", "Bachelor of Science"],
-      ["pictures", "The 2023 hackathon finals"],
       ["contact", "Message me on LinkedIn"],
     ]) {
       await page.getByRole("navigation").getByRole("link", { name }).click();
@@ -90,7 +82,7 @@ test.describe("with scripts off", () => {
   });
 });
 
-test("the contact part leads to Roj's own LinkedIn and GitHub accounts", async ({ page }) => {
+test("the contact part leads to Roj's own LinkedIn and GitHub accounts and email address", async ({ page }) => {
   await page.goto("/");
   const contact = page.locator("#contact");
   await expect(contact.getByRole("link", { name: "Message me on LinkedIn" })).toHaveAttribute(
@@ -101,14 +93,34 @@ test("the contact part leads to Roj's own LinkedIn and GitHub accounts", async (
     "href",
     "https://github.com/rojcarranza",
   );
+  await expect(contact.getByRole("link", { name: "rojjamescarranza@gmail.com" })).toHaveAttribute(
+    "href",
+    "mailto:rojjamescarranza@gmail.com",
+  );
 });
 
-test("the page holds no phone number and no email address", async ({ page }) => {
+// From "A certificate leads to its public record" under "Principles".
+test("each certificate with a public record leads to its own record", async ({ page }) => {
   await page.goto("/");
-  const source = await page.content();
-  expect(source).not.toMatch(/tel:|mailto:/i);
-  expect(source).not.toMatch(/[\w.+-]+@[\w-]+\.\w/);
-  expect(source).not.toMatch(/\d(?:[ ().-]*\d){8,}/);
+  for (const [name, record] of [
+    ["Claude Certified Associate – Foundations", "https://www.credly.com/badges/378efdb2-4c89-4067-a9ae-cc0de12d5286/public_url"],
+    ["GitHub Copilot", "https://learn.microsoft.com/api/credentials/share/en-us/RojCarranza-7616/1224CDAF8D8D0C73?sharingId=3B7D49A98381F416"],
+    ["AWS Certified Cloud Practitioner", "https://www.credly.com/badges/3035dead-8324-41e9-ab28-c11d223b305a/public_url"],
+    ["Microsoft Certified: Azure Fundamentals", "https://learn.microsoft.com/api/credentials/share/en-us/RojCarranza-7616/8F73C75DCC2DCEF6?sharingId=3B7D49A98381F416"],
+  ]) {
+    await expect(page.getByRole("link", { name }), name).toHaveAttribute("href", record);
+  }
+});
+
+test("every page holds no phone number, and no email address but the one Roj chose to show", async ({ page }) => {
+  for (const address of pages) {
+    await page.goto(address);
+    const source = await page.content();
+    const emails = source.match(/[\w.+-]+@[\w-]+(?:\.\w+)+/g) ?? [];
+    expect(emails.filter((email) => email !== "rojjamescarranza@gmail.com"), address).toEqual([]);
+    expect(source, address).not.toMatch(/tel:/i);
+    expect(source, address).not.toMatch(/\d(?:[ ().-]*\d){8,}/);
+  }
 });
 
 async function textOf(pdf) {
@@ -140,11 +152,11 @@ test.describe("saving the CV with scripts off", () => {
       "Roj Carranza",
       "https://www.linkedin.com/in/rojcarranza/",
       "https://github.com/rojcarranza",
+      "rojjamescarranza@gmail.com",
       "Zeenoh",
       "Spring Boot",
       "Bachelor of Science",
       "Azure Fundamentals",
-      "Coach and Mentor Award",
     ]) {
       expect(text).toContain(part);
     }

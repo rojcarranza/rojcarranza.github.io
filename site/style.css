@@ -107,7 +107,6 @@ main > * + * {
 ul,
 dl,
 dd,
-figure,
 h2,
 h3 {
   margin: 0;
@@ -134,8 +133,7 @@ h2.cmd {
 }
 
 #experience > .cmd,
-#skills > .cmd,
-#pictures > .cmd {
+#skills > .cmd {
   margin-bottom: 22px;
 }
 
@@ -164,6 +162,7 @@ h1 {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .cursor {
@@ -191,10 +190,6 @@ h1 {
   text-wrap: balance;
 }
 
-.dim {
-  color: var(--dim);
-}
-
 .pane .keys {
   display: flex;
   flex-wrap: wrap;
@@ -220,6 +215,33 @@ h1 {
 
 .key.go:hover {
   background: #ffd58a;
+}
+
+.certs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.certs li {
+  position: relative;
+  padding: 12px 16px;
+  border: 1px solid var(--amber);
+}
+
+.certs b {
+  display: block;
+  color: var(--amber);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* The whole box takes the press, not only the letters. */
+.certs a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 
 .numbers {
@@ -252,15 +274,8 @@ h1 {
 }
 
 /* These sections sit inside a pane, so a menu jump would skip its padding. */
-.stack > section,
-.trio > section {
+.stack > section {
   scroll-margin-top: 28px;
-}
-
-.trio {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
 }
 
 .job {
@@ -288,7 +303,7 @@ h3 {
 }
 
 .job ul {
-  margin: 10px 0;
+  margin-top: 10px;
 }
 
 .job li {
@@ -338,16 +353,6 @@ dt {
   width: 15px;
   border-top: 1px solid var(--branch);
   content: "";
-}
-
-.shots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-figcaption {
-  padding-top: 8px;
 }
 
 .rows {
@@ -414,10 +419,6 @@ figcaption {
   padding-top: clamp(40px, 9vw, 120px);
 }
 
-.pane .credit {
-  margin-top: 40px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cursor {
     animation: none;
@@ -431,14 +432,17 @@ figcaption {
 
   .top,
   .split,
-  .trio,
-  .shots,
+  .certs,
   .job {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .top {
     gap: 26px;
+  }
+
+  .certs {
+    gap: 10px;
   }
 
   .portrait {
@@ -458,7 +462,7 @@ figcaption {
     padding: 11px 10px;
   }
 
-  span.host {
+  .host:has(+ nav) {
     display: none;
   }
 }
@@ -493,7 +497,6 @@ figcaption {
   .cursor,
   .portrait,
   p.cmd,
-  #pictures,
   #contact,
   a[download] {
     display: none;
@@ -506,7 +509,7 @@ figcaption {
   }
 
   .pane {
-    padding: 9pt 0;
+    padding: 7pt 0;
   }
 
   #whoami {
@@ -567,8 +570,30 @@ figcaption {
     content: ": " attr(href);
   }
 
+  .key[href^="mailto:"]::before {
+    content: "Email: ";
+  }
+
+  .key[href^="mailto:"]::after {
+    content: none;
+  }
+
+  .certs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4pt 16pt;
+  }
+
+  .certs li {
+    padding: 0;
+    border: 0;
+  }
+
+  .certs b {
+    font-size: inherit;
+  }
+
   .numbers {
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(2, auto);
     gap: 14pt;
   }
 
@@ -592,11 +617,11 @@ figcaption {
   }
 
   .job + .job {
-    margin-top: 9pt;
+    margin-top: 7pt;
   }
 
   .job ul {
-    margin: 3pt 0;
+    margin-top: 3pt;
   }
 
   .job li {
@@ -608,21 +633,21 @@ figcaption {
   }
 
   .tree {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12pt 16pt;
+    columns: 3;
+    column-gap: 16pt;
   }
 
+  .tree > li,
   .tree > li + li {
-    margin-top: 0;
+    margin: 0;
+    padding-bottom: 7pt;
   }
 
   .stack > section + section {
     margin-top: 16pt;
   }
 
-  .stack .rows,
-  .trio {
+  .stack .rows {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8pt 16pt;
   }
@@ -630,7 +655,7 @@ figcaption {
   .job,
   .tree > li,
   .rows > div,
-  .trio > section,
+  .certs li,
   .stack > section {
     break-inside: avoid;
   }

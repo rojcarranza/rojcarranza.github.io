@@ -13,5 +13,5 @@ test("a wrong address, however deep, shows a page in the site's look that leads 
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(18, 13, 6)");
 
   await page.getByRole("link", { name: "Go to my CV" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Senior Software Engineer");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Senior Software, DevOps and AI Engineer");
 });
