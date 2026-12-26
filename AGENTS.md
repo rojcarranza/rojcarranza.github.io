@@ -1,7 +1,7 @@
 # Working on this repository
 
 This repository holds a personal website: professional software work, experience, skills and technical articles.
-It is public, so every document, commit and pull request is too. Never add a phone number, a home address or a fact that is not already public.
+It is public, so every document, commit and pull request is too. Never add a phone number or a home address, and add a fact that is not already public only after the owner says yes to its exact words.
 
 ## Plan first
 
