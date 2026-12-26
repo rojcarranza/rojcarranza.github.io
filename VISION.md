@@ -66,7 +66,7 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 - [x] The site is live at `https://rojcarranza.github.io` over HTTPS.
 - [x] The page follows the agreed layout: a portrait beside the job title, a row of key numbers, then experience beside skills, with a credit to [jinholee.is-a.dev](https://jinholee.is-a.dev/), whose arrangement it follows.
 - [x] The page has the look of a terminal session, as in the design draft Roj picked: amber text on near-black, one fixed-width font, the portrait drawn in amber dots, the menu as a bar of numbered windows, and a command as the heading of each section.
-- [ ] A prompt at the end takes `help`, the name of a section and `clear`, and answers any other word with a hint. It is an extra: with scripts off, it is not shown and everything else still works.
+- [x] A prompt at the end takes `help`, the name of a section and `clear`, and answers any other word with a hint. It is an extra: with scripts off, it is not shown and everything else still works.
 - [ ] Every page is in English and says so in its code.
 - [x] The experience, skills, education, certificates and awards come from Roj's LinkedIn profile and CV, without the older course certificates, in words Roj has approved.
 - [x] Every picture was already public in Roj's own posts or profile, and has a text description.
@@ -77,7 +77,7 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 - [ ] The CV page scores at least 95 in Lighthouse for performance, accessibility, best practices and search, on the phone setting.
 - [ ] Every page can be used by keyboard alone, has no accessibility fault that axe finds, and has text contrast of at least 4.5 to 1.
 - [ ] No page scrolls sideways from 320 to 1,920 pixels wide, in Safari, Chrome and Firefox.
-- [ ] A wrong address shows a page in the same look that leads back into the site.
+- [x] A wrong address shows a page in the same look that leads back into the site.
 - [ ] No page holds a phone number, a home address or a tracker.
 
 ## Rules to prove
@@ -95,5 +95,5 @@ Roj hands them to whoever builds the site, and each goes online only after Roj's
 | [x] | 2 | The CV: job title, key numbers, experience, skills, education, certificates, awards, contact with both links, and the layout credit | 1 | none | The same checks, and Roj's yes to the words | A visitor can read the whole career and knows how to write |
 | [x] | 3 | The portrait and the pictures from work, with descriptions, sized for phone and computer | 2 | none | The same checks, and Roj's yes to each picture | The pictures load fast, and none shows a colleague up close who has not agreed |
 | [x] | 4 | The PDF version of the CV | 2 | none | The PDF is opened and read page by page | A visitor can save the CV and print it |
-| [ ] | 5 | The prompt at the end, and the page for a wrong address | 2 | none | The same checks, each command typed once, and one visit with scripts off | A visitor can type a section's name and land there, and a wrong address leads back to the CV |
+| [x] | 5 | The prompt at the end, and the page for a wrong address | 2 | none | The same checks, each command typed once, and one visit with scripts off | A visitor can type a section's name and land there, and a wrong address leads back to the CV |
 | [ ] | 6 | The last look: speed, keyboard, phone and computer | 2, 3, 4, 5 | none | Lighthouse, axe and a look in three browsers | Every line under "Done when" is ticked |
