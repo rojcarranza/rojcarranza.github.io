@@ -119,10 +119,6 @@ h3 {
   font-weight: 600;
 }
 
-.tools {
-  color: #4d4d4d;
-}
-
 section ul {
   padding-left: 13pt;
 }
@@ -131,8 +127,10 @@ section > ul {
   break-inside: avoid;
 }
 
-section ul ul {
-  padding-left: 11pt;
+.certificates a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.5pt;
+  text-underline-offset: 1.5pt;
 }
 
 li::marker {

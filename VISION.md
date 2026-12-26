@@ -31,7 +31,8 @@ There is no single page to send someone who asks about them.
 ## Appetite
 
 One small first version: the CV, in English, on one page.
-The featured projects wait until Roj calls them ready.
+The saved CV names work projects that are already public, and links to GitHub for personal ones.
+The featured projects, with their own descriptions, wait until Roj calls them ready.
 The blog and its first article follow once the CV is online.
 A switch to Dutch and an own domain also come later, and the first version leaves room for both.
 Anything that would delay that version waits for a later one.

@@ -156,6 +156,8 @@ test.describe("saving the CV with scripts off", () => {
       "Zeenoh",
       "Spring Boot",
       "Bachelor of Science",
+      "Claude Certified Architect – Foundations",
+      "Personal projects: github.com/rojcarranza",
       "Azure Fundamentals",
     ]) {
       expect(text).toContain(part);

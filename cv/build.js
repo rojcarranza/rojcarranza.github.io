@@ -1,4 +1,5 @@
 // Lays the words of the home page out as a CV on paper, so the site and the PDF share one text.
+// Only the projects stand here: the home page leaves them out to stay short.
 import { fileURLToPath } from "node:url";
 
 const origin = "http://cv.invalid";
@@ -31,6 +32,12 @@ function layOut() {
     made.append(...children);
     return made;
   };
+  const workProjects = [
+    ["Manulife Move", "Health and fitness, Manulife"],
+    ["Manulife Online", "Insurance, Manulife"],
+    ["Electronic Point of Sale", "Insurance sales, Manulife"],
+    ["Qnect", "Business insurance for QBE, DXC Technology"],
+  ];
   const cutAtLastComma = (words) => [words.slice(0, words.lastIndexOf(",")), words.slice(words.lastIndexOf(",") + 2)];
   const rows = (command) => {
     const heading = all("h2.cmd").find((h2) => h2.textContent === command);
@@ -40,13 +47,13 @@ function layOut() {
   const section = (name, ...children) => element("section", "", element("h2", "", name), ...children);
   const labelled = (label, ...words) => element("li", "", element("b", "", `${label}: `), ...words);
   const link = (href) => {
-    const made = element("a", "", href.replace(/^https:\/\/(www\.)?|\/$/g, ""));
+    const made = element("a", "", href.replace(/^(https:\/\/(www\.)?|mailto:)|\/$/g, ""));
     made.href = href;
-    return element("li", "", made);
+    return made;
   };
 
-  const [name, place] = cutAtLastComma(text("#whoami .lead"));
-  const role = text(".job h3");
+  const name = text("#whoami .lead");
+  const role = text("h1");
   document.title = `${name}, ${role}`;
   const portrait = element("img");
   portrait.src = "/cv/portrait.jpg";
@@ -61,7 +68,6 @@ function layOut() {
       element("p", "when", text(".when", job)),
       element("p", "at", text("h3 + p", job)),
       element("ul", "", ...all("li", job).map((item) => element("li", "", item.textContent))),
-      element("p", "tools", text(".dim", job)),
     ),
   );
   const studies = rows("cat education.txt").map(([degree, where]) => {
@@ -72,7 +78,18 @@ function layOut() {
   const skills = all(".tree > li").map((group) =>
     labelled(text("b", group), all("li", group).map((item) => item.textContent).join(", ")),
   );
-  const list = (command) => element("ul", "", ...rows(command).map((row) => element("li", "", row.join(", "))));
+  const certificates = element(
+    "ul",
+    "certificates",
+    ...all(".certs li").map((item) => element("li", "", ...item.cloneNode(true).childNodes)),
+  );
+  all("b", certificates).forEach((title) => title.after(","));
+  const github = document.querySelector('#whoami a[href*="github.com"]').href;
+  const projects = [
+    ...workProjects.map(([title, about]) => element("li", "", element("b", "", title), `, ${about}`)),
+    labelled("Personal projects", link(github)),
+  ];
+  const community = rows("ls community/").map((row) => element("li", "", row.join(", ")));
 
   const head = element(
     "header",
@@ -86,10 +103,12 @@ function layOut() {
       element(
         "ul",
         "contact",
-        element("li", "", place.replace(/^t/, "T")),
-        link(document.querySelector('#whoami a[href*="linkedin.com"]').href),
-        link("https://rojcarranza.github.io"),
-        link(document.querySelector('#whoami a[href*="github.com"]').href),
+        ...[
+          document.querySelector('#whoami a[href^="mailto:"]').href,
+          document.querySelector('#whoami a[href*="linkedin.com"]').href,
+          "https://rojcarranza.github.io",
+          github,
+        ].map((href) => element("li", "", link(href))),
       ),
     ),
   );
@@ -97,19 +116,12 @@ function layOut() {
     "main",
     "",
     section("Profile", element("p", "", `${text("#whoami h1 ~ .lead")} ${building}, ${leading.replace(" ", "\u00a0")}.`)),
+    section("Certificates", certificates),
     section("Work experience", ...jobs),
+    section("Projects", element("ul", "", ...projects)),
     section("Education", ...studies),
     section("Skills", element("ul", "", labelled("Languages", languages.join(", ")), ...skills)),
-    section(
-      "Additional information",
-      element(
-        "ul",
-        "",
-        labelled("Certificates", list("ls certificates/")),
-        labelled("Community", list("ls community/")),
-        labelled("Awards", list("ls awards/")),
-      ),
-    ),
+    section("Community", element("ul", "", ...community)),
   );
 
   all('link, meta[name="theme-color"]').forEach((made) => made.remove());
