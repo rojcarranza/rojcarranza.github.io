@@ -67,7 +67,7 @@ test.describe("with scripts off", () => {
   test("the whole CV still shows, and each menu link leads to its section", async ({ page }) => {
     await page.goto("/");
     for (const [name, words] of [
-      ["whoami", "Senior Software Engineer"],
+      ["whoami", "Senior Software, DevOps and AI Engineer"],
       ["experience", "Zeenoh"],
       ["skills", "Spring Boot"],
       ["education", "Bachelor of Science"],
@@ -82,7 +82,7 @@ test.describe("with scripts off", () => {
   });
 });
 
-test("the contact part leads to Roj's own LinkedIn and GitHub accounts", async ({ page }) => {
+test("the contact part leads to Roj's own LinkedIn and GitHub accounts and email address", async ({ page }) => {
   await page.goto("/");
   const contact = page.locator("#contact");
   await expect(contact.getByRole("link", { name: "Message me on LinkedIn" })).toHaveAttribute(
@@ -93,14 +93,34 @@ test("the contact part leads to Roj's own LinkedIn and GitHub accounts", async (
     "href",
     "https://github.com/rojcarranza",
   );
+  await expect(contact.getByRole("link", { name: "rojjamescarranza@gmail.com" })).toHaveAttribute(
+    "href",
+    "mailto:rojjamescarranza@gmail.com",
+  );
 });
 
-test("the page holds no phone number and no email address", async ({ page }) => {
+// From "A certificate leads to its public record" under "Principles".
+test("each certificate with a public record leads to its own record", async ({ page }) => {
   await page.goto("/");
-  const source = await page.content();
-  expect(source).not.toMatch(/tel:|mailto:/i);
-  expect(source).not.toMatch(/[\w.+-]+@[\w-]+\.\w/);
-  expect(source).not.toMatch(/\d(?:[ ().-]*\d){8,}/);
+  for (const [name, record] of [
+    ["Claude Certified Associate – Foundations", "https://www.credly.com/badges/378efdb2-4c89-4067-a9ae-cc0de12d5286/public_url"],
+    ["GitHub Copilot", "https://learn.microsoft.com/api/credentials/share/en-us/RojCarranza-7616/1224CDAF8D8D0C73?sharingId=3B7D49A98381F416"],
+    ["AWS Certified Cloud Practitioner", "https://www.credly.com/badges/3035dead-8324-41e9-ab28-c11d223b305a/public_url"],
+    ["Microsoft Certified: Azure Fundamentals", "https://learn.microsoft.com/api/credentials/share/en-us/RojCarranza-7616/8F73C75DCC2DCEF6?sharingId=3B7D49A98381F416"],
+  ]) {
+    await expect(page.getByRole("link", { name }), name).toHaveAttribute("href", record);
+  }
+});
+
+test("every page holds no phone number, and no email address but the one Roj chose to show", async ({ page }) => {
+  for (const address of pages) {
+    await page.goto(address);
+    const source = await page.content();
+    const emails = source.match(/[\w.+-]+@[\w-]+(?:\.\w+)+/g) ?? [];
+    expect(emails.filter((email) => email !== "rojjamescarranza@gmail.com"), address).toEqual([]);
+    expect(source, address).not.toMatch(/tel:/i);
+    expect(source, address).not.toMatch(/\d(?:[ ().-]*\d){8,}/);
+  }
 });
 
 async function textOf(pdf) {
@@ -132,6 +152,7 @@ test.describe("saving the CV with scripts off", () => {
       "Roj Carranza",
       "https://www.linkedin.com/in/rojcarranza/",
       "https://github.com/rojcarranza",
+      "rojjamescarranza@gmail.com",
       "Zeenoh",
       "Spring Boot",
       "Bachelor of Science",
