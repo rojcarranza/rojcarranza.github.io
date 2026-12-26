@@ -439,7 +439,9 @@ figcaption {
 
   .tabs,
   .cursor,
+  .portrait,
   p.cmd,
+  #pictures,
   #contact,
   a[download] {
     display: none;
@@ -522,6 +524,7 @@ figcaption {
     font-size: 14pt;
   }
 
+  .top,
   .split,
   .stack {
     display: block;
