@@ -63,17 +63,17 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 
 ## Done when
 
-- [ ] The site is live at `https://rojcarranza.github.io` over HTTPS.
+- [x] The site is live at `https://rojcarranza.github.io` over HTTPS.
 - [ ] The page follows the agreed layout: a portrait beside the job title, a row of key numbers, then experience beside skills, with a credit to [jinholee.is-a.dev](https://jinholee.is-a.dev/), whose arrangement it follows.
 - [ ] The page has the look of a terminal session, as in the design draft Roj picked: amber text on near-black, one fixed-width font, the portrait drawn in amber dots, the menu as a bar of numbered windows, and a command as the heading of each section.
 - [ ] A prompt at the end takes `help`, the name of a section and `clear`, and answers any other word with a hint. It is an extra: with scripts off, it is not shown and everything else still works.
 - [ ] Every page is in English and says so in its code.
-- [ ] The experience, skills, education, certificates and awards come from Roj's LinkedIn profile and CV, without the older course certificates, in words Roj has approved.
+- [x] The experience, skills, education, certificates and awards come from Roj's LinkedIn profile and CV, without the older course certificates, in words Roj has approved.
 - [ ] Every picture was already public in Roj's own posts or profile, and has a text description.
 - [ ] The CV saves as a PDF that reads well on paper.
-- [ ] The site links to [Roj's LinkedIn profile](https://www.linkedin.com/in/rojcarranza/) and [GitHub account](https://github.com/rojcarranza), and both lead to the right account.
-- [ ] The contact part invites people to send Roj a message on LinkedIn, and shows no email address.
-- [ ] The current job is described by the kind of work and the tools, and names no internal system.
+- [x] The site links to [Roj's LinkedIn profile](https://www.linkedin.com/in/rojcarranza/) and [GitHub account](https://github.com/rojcarranza), and both lead to the right account.
+- [x] The contact part invites people to send Roj a message on LinkedIn, and shows no email address.
+- [x] The current job is described by the kind of work and the tools, and names no internal system.
 - [ ] The CV page scores at least 95 in Lighthouse for performance, accessibility, best practices and search, on the phone setting.
 - [ ] Every page can be used by keyboard alone, has no accessibility fault that axe finds, and has text contrast of at least 4.5 to 1.
 - [ ] No page scrolls sideways from 320 to 1,920 pixels wide, in Safari, Chrome and Firefox.
@@ -92,7 +92,7 @@ Roj hands them to whoever builds the site, and each goes online only after Roj's
 | Done | # | Piece | Needs | Rules | Check | Done when |
 |---|---|---|---|---|---|---|
 | [x] | 1 | An empty home page in the terminal look, built and put online by GitHub | - | none | The site's build and page checks on the pull request | The home page is live at its address |
-| [ ] | 2 | The CV: job title, key numbers, experience, skills, education, certificates, awards, contact with both links, and the layout credit | 1 | none | The same checks, and Roj's yes to the words | A visitor can read the whole career and knows how to write |
+| [x] | 2 | The CV: job title, key numbers, experience, skills, education, certificates, awards, contact with both links, and the layout credit | 1 | none | The same checks, and Roj's yes to the words | A visitor can read the whole career and knows how to write |
 | [ ] | 3 | The portrait and the pictures from work, with descriptions, sized for phone and computer | 2 | none | The same checks, and Roj's yes to each picture | The pictures load fast, and none shows a colleague up close who has not agreed |
 | [ ] | 4 | The PDF version of the CV | 2 | none | The PDF is opened and read page by page | A visitor can save the CV and print it |
 | [ ] | 5 | The prompt at the end, and the page for a wrong address | 2 | none | The same checks, each command typed once, and one visit with scripts off | A visitor can type a section's name and land there, and a wrong address leads back to the CV |
