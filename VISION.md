@@ -36,7 +36,7 @@ Anything that would delay that version waits for a later one.
 
 ## Principles
 
-- **We choose proof over claims.** A skill sits beside the job it was used in. A number appears only where Roj's own profile states it.
+- **We choose proof over claims.** A skill sits beside the job it was used in. A number appears only where Roj's own profile or CV states it, and not where the two disagree.
 - **We choose a short CV over a complete one.** Each job says what came of it, and older course certificates stay out.
 - **We choose reading over effects.** A page works without scripts, and nothing moves unless it helps the reader.
 - **We choose already public over interesting.** A fact that is not public yet goes on the site only after Roj says yes to the exact words.
@@ -63,11 +63,13 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 
 - [ ] The site is live at `https://rojcarranza.github.io` over HTTPS.
 - [ ] [NEEDS CLARIFICATION: which wireframe layout is agreed, and which approved design draft it follows]
-- [ ] The experience, skills, education, certificates and awards match Roj's LinkedIn profile, in words Roj has approved.
+- [ ] The experience, skills, education, certificates and awards match Roj's LinkedIn profile and CV, in words Roj has approved.
 - [ ] Every picture was already public in Roj's own posts or profile, and has a text description.
 - [ ] The CV saves as a PDF that reads well on paper.
 - [ ] [NEEDS CLARIFICATION: whether the first article is part of this version or follows it]
+- [ ] The site links to Roj's LinkedIn and GitHub accounts, and both links open.
 - [ ] [NEEDS CLARIFICATION: how the contact part invites people, and whether it shows an email address]
+- [ ] [NEEDS CLARIFICATION: how much the current job's description says]
 - [ ] Every page scores at least 95 in Lighthouse for performance, accessibility, best practices and search, on the phone setting.
 - [ ] Every page can be used by keyboard alone, has no accessibility fault that axe finds, and has text contrast of at least 4.5 to 1.
 - [ ] No page scrolls sideways from 320 to 1,920 pixels wide, in Safari, Chrome and Firefox.
