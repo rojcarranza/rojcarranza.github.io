@@ -50,8 +50,9 @@ test("each picture loads, in a smaller file on a phone", async ({ page }) => {
     const loaded = [];
     for (const picture of await page.locator("img").all()) {
       await picture.scrollIntoViewIfNeeded();
-      // decode() waits for the file, and fails when it is missing or broken.
-      loaded.push(await picture.evaluate((img) => img.decode().then(() => img.currentSrc.split("/").pop())));
+      // A missing or broken file keeps a width of 0. Firefox rejects decode() before a lazy picture starts to load.
+      await expect.poll(() => picture.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+      loaded.push(await picture.evaluate((img) => img.currentSrc.split("/").pop()));
     }
     expect(loaded, `${width} pixels wide`).toEqual(files);
   }
