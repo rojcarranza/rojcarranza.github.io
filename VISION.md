@@ -38,7 +38,7 @@ Anything that would delay that version waits for a later one.
 
 ## Principles
 
-- **We choose proof over claims.** A skill sits beside the job it was used in. A number appears only where Roj's own profile or CV states it, and not where the two disagree.
+- **We choose proof over claims.** A skill sits beside the job it was used in. A number appears only where Roj's own profile and CV back it.
 - **We choose a short CV over a complete one.** Each job says what came of it, and older course certificates stay out.
 - **We choose reading over effects.** The terminal is a look, not a hurdle: every section is plain text on one page, it works without scripts, and nothing keeps moving.
 - **We choose already public over interesting.** A fact that is not public yet goes on the site only after Roj says yes to the exact words.
@@ -71,7 +71,7 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 - [ ] The experience, skills, education, certificates and awards come from Roj's LinkedIn profile and CV, without the older course certificates, in words Roj has approved.
 - [ ] Every picture was already public in Roj's own posts or profile, and has a text description.
 - [ ] The CV saves as a PDF that reads well on paper.
-- [ ] The site links to [Roj's LinkedIn profile](https://www.linkedin.com/in/rojcarranza/) and [GitHub account](https://github.com/rojcarranza), and both links open.
+- [ ] The site links to [Roj's LinkedIn profile](https://www.linkedin.com/in/rojcarranza/) and [GitHub account](https://github.com/rojcarranza), and both lead to the right account.
 - [ ] The contact part invites people to send Roj a message on LinkedIn, and shows no email address.
 - [ ] The current job is described by the kind of work and the tools, and names no internal system.
 - [ ] The CV page scores at least 95 in Lighthouse for performance, accessibility, best practices and search, on the phone setting.
@@ -82,7 +82,7 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 
 ## Rules to prove
 
-None: the site is a set of fixed pages with no accounts, saved data or amounts, and its prompt only moves the reader to a section. No rule has to hold beyond the checks in "Done when".
+None: the site is a set of fixed pages with no accounts, saved data or amounts, and its prompt gives fixed answers or moves the reader to a section. No rule has to hold beyond the checks in "Done when".
 
 ## Pieces
 
