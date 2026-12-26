@@ -410,3 +410,180 @@ figcaption {
     display: none;
   }
 }
+
+@page {
+  size: A4;
+  margin: 10mm 15mm;
+}
+
+/* The PDF is this look, saved by `npm run pdf`. */
+@media print {
+  :root {
+    --ground: #fff;
+    --text: #1d1a14;
+    --bright: #1d1a14;
+    --amber: #7a4a00;
+    --green: #3f6212;
+    --dim: #5c5140;
+    --line: #b9a88a;
+    --branch: #b9a88a;
+  }
+
+  body {
+    display: block;
+    font-size: 9pt;
+    line-height: 1.45;
+    /* Joined "--" is one glyph, which copies out of a PDF as something else. */
+    font-variant-ligatures: none;
+  }
+
+  .tabs,
+  .cursor,
+  .portrait,
+  p.cmd,
+  #pictures,
+  #contact,
+  a[download] {
+    display: none;
+  }
+
+  main {
+    display: block;
+    max-width: none;
+    border: 0;
+  }
+
+  .pane {
+    padding: 9pt 0;
+  }
+
+  #whoami {
+    padding-top: 0;
+  }
+
+  .lead {
+    font-size: 10pt;
+  }
+
+  .lead:has(+ h1) {
+    color: var(--amber);
+    font-size: 19pt;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  h1 {
+    margin: 2pt 0 8pt;
+    color: var(--text);
+    font-size: 13pt;
+    letter-spacing: 0;
+  }
+
+  h2.cmd {
+    font-size: 12pt;
+  }
+
+  .pane .cmd,
+  #experience > .cmd,
+  #skills > .cmd {
+    margin-bottom: 8pt;
+  }
+
+  h3 {
+    font-size: 10.5pt;
+  }
+
+  .pane .keys {
+    display: block;
+    margin-top: 8pt;
+  }
+
+  .key,
+  .key.go {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* Paper cannot be clicked. */
+  .key::after {
+    content: ": " attr(href);
+  }
+
+  .numbers {
+    grid-template-columns: repeat(4, auto);
+    gap: 14pt;
+  }
+
+  .numbers strong {
+    font-size: 14pt;
+  }
+
+  .top,
+  .split,
+  .stack {
+    display: block;
+  }
+
+  .split > * + * {
+    border: 0;
+  }
+
+  .job {
+    grid-template-columns: 76pt minmax(0, 1fr);
+    gap: 0 12pt;
+  }
+
+  .job + .job {
+    margin-top: 9pt;
+  }
+
+  .job ul {
+    margin: 3pt 0;
+  }
+
+  .job li {
+    padding: 0 0 0 14pt;
+  }
+
+  .job li::before {
+    left: 2pt;
+  }
+
+  .tree {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12pt 16pt;
+  }
+
+  .tree > li + li {
+    margin-top: 0;
+  }
+
+  .stack > section + section {
+    margin-top: 16pt;
+  }
+
+  .stack .rows,
+  .trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8pt 16pt;
+  }
+
+  .job,
+  .tree > li,
+  .rows > div,
+  .trio > section,
+  .stack > section {
+    break-inside: avoid;
+  }
+
+  .cmd {
+    break-after: avoid;
+  }
+}

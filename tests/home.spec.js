@@ -1,6 +1,8 @@
 // Each check comes from a line under "Done when", "Principles" or "Never" in VISION.md.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 test("the page is in English and says so", async ({ page }) => {
   await page.goto("/");
@@ -98,4 +100,55 @@ test("the page holds no phone number and no email address", async ({ page }) => 
   expect(source).not.toMatch(/tel:|mailto:/i);
   expect(source).not.toMatch(/[\w.+-]+@[\w-]+\.\w/);
   expect(source).not.toMatch(/\d(?:[ ().-]*\d){8,}/);
+});
+
+async function textOf(pdf) {
+  const task = getDocument({ data: new Uint8Array(pdf) });
+  const document = await task.promise;
+  const pages = [];
+  for (let number = 1; number <= document.numPages; number++) {
+    const { items } = await (await document.getPage(number)).getTextContent();
+    pages.push(items.map((item) => item.str + (item.hasEOL ? "\n" : "")).join(""));
+  }
+  await task.destroy();
+  return pages.join(" ").replace(/\s+/g, " ");
+}
+
+test.describe("saving the CV with scripts off", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the button saves the whole CV as a PDF", async ({ page }) => {
+    await page.goto("/");
+    const button = page.getByRole("link", { name: "Save as PDF" });
+    // Playwright's Chromium has no PDF viewer and saves the file even without this mark; a visitor's Chrome opens it.
+    await expect(button).toHaveAttribute("download");
+    const saving = page.waitForEvent("download");
+    await button.click();
+    const download = await saving;
+    expect(download.suggestedFilename()).toBe("roj-carranza-cv.pdf");
+    const text = await textOf(await readFile(await download.path()));
+    for (const part of [
+      "Roj Carranza",
+      "https://www.linkedin.com/in/rojcarranza/",
+      "https://github.com/rojcarranza",
+      "Zeenoh",
+      "Spring Boot",
+      "Bachelor of Science",
+      "Azure Fundamentals",
+      "Coach and Mentor Award",
+    ]) {
+      expect(text).toContain(part);
+    }
+  });
+});
+
+// Only words Roj approved go online, and the PDF is a saved copy that a later edit of the page can leave behind.
+test("the PDF holds the same words as the page prints now", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chrome can print a page to a file here");
+  await page.goto("/", { waitUntil: "networkidle" });
+  // A PDF stores where letters stand, not spaces, so the spaces read back differ between Chrome versions.
+  const letters = async (pdf) => (await textOf(pdf)).replaceAll(" ", "");
+  const saved = await letters(await readFile("site/roj-carranza-cv.pdf"));
+  const now = await letters(await page.pdf({ preferCSSPageSize: true }));
+  expect(saved, "run `npm run pdf` after changing the page's words").toEqual(now);
 });
