@@ -30,8 +30,9 @@ There is no single page to send someone who asks about them.
 
 ## Appetite
 
-One small first version: the CV in the agreed wireframe.
+One small first version: the CV, in English, on one page.
 The featured projects wait until Roj calls them ready.
+A switch to Dutch and an own domain also come later, and the first version leaves room for both.
 Anything that would delay that version waits for a later one.
 
 ## Principles
@@ -62,7 +63,9 @@ Go. The material exists, the pages are few and static, and hosting on GitHub Pag
 ## Done when
 
 - [ ] The site is live at `https://rojcarranza.github.io` over HTTPS.
-- [ ] [NEEDS CLARIFICATION: which wireframe layout is agreed, and which approved design draft it follows]
+- [ ] The page follows the agreed layout: a portrait beside the job title, a row of key numbers, then experience beside skills, with a credit to [jinholee.is-a.dev](https://jinholee.is-a.dev/), whose arrangement it follows.
+- [ ] [NEEDS CLARIFICATION: which approved design draft the page follows]
+- [ ] Every page is in English and says so in its code.
 - [ ] The experience, skills, education, certificates and awards match Roj's LinkedIn profile and CV, in words Roj has approved.
 - [ ] Every picture was already public in Roj's own posts or profile, and has a text description.
 - [ ] The CV saves as a PDF that reads well on paper.
