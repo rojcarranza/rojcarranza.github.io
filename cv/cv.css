@@ -1,0 +1,140 @@
+@font-face {
+  font-family: "Open Sans";
+  src: url("open-sans.woff2") format("woff2");
+  font-weight: 300 800;
+}
+
+@page {
+  size: A4;
+  margin: 13mm 16mm;
+}
+
+:root {
+  --ink: #1c1c1c;
+  --blue: #12376b;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+body {
+  color: var(--ink);
+  font: 9.5pt/1.5 "Open Sans", sans-serif;
+  /* Joined letters such as "fi" can copy out of a PDF as one odd character. */
+  font-variant-ligatures: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 27mm 1fr;
+  gap: 7mm;
+  align-items: center;
+}
+
+header img {
+  display: block;
+  width: 27mm;
+  height: 27mm;
+  border-radius: 3mm;
+}
+
+h1 {
+  font-size: 17pt;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+h1,
+.role,
+h2 {
+  text-transform: uppercase;
+}
+
+.role {
+  font-size: 10pt;
+  letter-spacing: 0.08em;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1pt 10mm;
+  margin-top: 5pt;
+  list-style: none;
+}
+
+h2 {
+  margin: 11pt 0 5pt;
+  border-bottom: 0.8pt solid var(--blue);
+  color: var(--blue);
+  font-size: 10.5pt;
+  font-weight: 700;
+  break-after: avoid;
+}
+
+article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 6mm;
+  break-inside: avoid;
+}
+
+article + article {
+  margin-top: 9pt;
+}
+
+article > * {
+  grid-column: 1 / -1;
+}
+
+h3 {
+  grid-column: 1;
+  font-size: 9.5pt;
+  font-weight: 700;
+}
+
+.when {
+  grid-column: 2;
+  font-weight: 600;
+}
+
+.at {
+  font-weight: 600;
+}
+
+.tools {
+  color: #4d4d4d;
+}
+
+section ul {
+  padding-left: 13pt;
+}
+
+section > ul {
+  break-inside: avoid;
+}
+
+section ul ul {
+  padding-left: 11pt;
+}
+
+li::marker {
+  font-size: 0.85em;
+}

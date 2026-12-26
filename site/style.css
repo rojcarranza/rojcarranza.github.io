@@ -472,7 +472,7 @@ dt {
   margin: 10mm 15mm;
 }
 
-/* The PDF is this look, saved by `npm run pdf`. */
+/* For a visitor who prints the page itself. The PDF has its own look, in cv/. */
 @media print {
   :root {
     --ground: #fff;

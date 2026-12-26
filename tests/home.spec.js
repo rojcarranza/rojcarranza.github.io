@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { cvPdf } from "../cv/build.js";
 
 const pages = ["/", "/no/such/page"];
 
@@ -149,9 +150,8 @@ test.describe("saving the CV with scripts off", () => {
     expect(download.suggestedFilename()).toBe("roj-carranza-cv.pdf");
     const text = await textOf(await readFile(await download.path()));
     for (const part of [
-      "Roj Carranza",
-      "https://www.linkedin.com/in/rojcarranza/",
-      "https://github.com/rojcarranza",
+      "linkedin.com/in/rojcarranza",
+      "github.com/rojcarranza",
       "rojjamescarranza@gmail.com",
       "Zeenoh",
       "Spring Boot",
@@ -164,12 +164,11 @@ test.describe("saving the CV with scripts off", () => {
 });
 
 // Only words Roj approved go online, and the PDF is a saved copy that a later edit of the page can leave behind.
-test("the PDF holds the same words as the page prints now", async ({ page, browserName }) => {
+test("the PDF holds the same words as the page gives it now", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "only Chrome can print a page to a file here");
-  await page.goto("/", { waitUntil: "networkidle" });
   // A PDF stores where letters stand, not spaces, so the spaces read back differ between Chrome versions.
   const letters = async (pdf) => (await textOf(pdf)).replaceAll(" ", "");
   const saved = await letters(await readFile("site/roj-carranza-cv.pdf"));
-  const now = await letters(await page.pdf({ preferCSSPageSize: true }));
+  const now = await letters(await cvPdf(page));
   expect(saved, "run `npm run pdf` after changing the page's words").toEqual(now);
 });
