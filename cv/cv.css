@@ -22,7 +22,9 @@ h1,
 h2,
 h3,
 p,
-ul {
+ul,
+dl,
+dd {
   margin: 0;
   padding: 0;
 }
@@ -119,16 +121,68 @@ h3 {
   color: var(--dim);
 }
 
-b {
+b,
+dt {
   color: var(--amber);
+  font-weight: 700;
 }
 
 section ul {
   padding-left: 13pt;
 }
 
-section > ul {
+section > ul,
+.rows {
   break-inside: avoid;
+}
+
+.tree {
+  columns: 3;
+  column-gap: 16pt;
+}
+
+.tree,
+.tree ul {
+  padding: 0;
+  list-style: none;
+}
+
+.tree > li {
+  padding-bottom: 7pt;
+  break-inside: avoid;
+}
+
+.tree ul li {
+  position: relative;
+  padding-left: 22pt;
+}
+
+.tree ul li::before {
+  position: absolute;
+  top: 0;
+  left: 5pt;
+  height: 100%;
+  border-left: 0.6pt solid var(--line);
+  content: "";
+}
+
+.tree ul li:last-child::before {
+  height: 50%;
+}
+
+.tree ul li::after {
+  position: absolute;
+  top: 50%;
+  left: 5pt;
+  width: 11pt;
+  border-top: 0.6pt solid var(--line);
+  content: "";
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8pt 16pt;
 }
 
 .certificates a {
@@ -137,7 +191,7 @@ section > ul {
   text-underline-offset: 1.5pt;
 }
 
-main li::marker {
+main :not(.tree, .tree ul) > li::marker {
   color: var(--amber);
   content: "- ";
 }

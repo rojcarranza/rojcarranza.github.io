@@ -1,5 +1,5 @@
 // Lays the words of the home page out as a CV on paper, so the site and the PDF share one text.
-// Only the projects stand here: the home page leaves them out to stay short.
+// Only the projects and awards stand here: the home page leaves them out to stay short.
 import { fileURLToPath } from "node:url";
 
 const origin = "http://cv.invalid";
@@ -38,6 +38,11 @@ function layOut() {
     ["Electronic Point of Sale", "Insurance sales, Manulife"],
     ["Qnect", "Business insurance for QBE, DXC Technology"],
   ];
+  const awards = [
+    ["Coach and Mentor Award", "Manulife University Asia, 2019"],
+    ["Third of 30 teams", "Microsoft Openness Hackathon"],
+    ["First place, Java problem solving", "Technological Institute of the Philippines, 2009"],
+  ];
   const cutAtLastComma = (words) => [words.slice(0, words.lastIndexOf(",")), words.slice(words.lastIndexOf(",") + 2)];
   const rows = (command) => {
     const heading = all("h2.cmd").find((h2) => h2.textContent === command);
@@ -74,10 +79,8 @@ function layOut() {
     const [school, year] = cutAtLastComma(where);
     return element("article", "", element("h3", "", degree), element("p", "when", year), element("p", "at", school));
   });
-  const languages = rows("locale --spoken").map(([language, level]) => `${language} (${level})`);
-  const skills = all(".tree > li").map((group) =>
-    labelled(text("b", group), all("li", group).map((item) => item.textContent).join(", ")),
-  );
+  const columns = (pairs) =>
+    element("dl", "rows", ...pairs.map(([title, about]) => element("div", "", element("dt", "", title), element("dd", "", about))));
   const certificates = element(
     "ul",
     "certificates",
@@ -89,7 +92,6 @@ function layOut() {
     ...workProjects.map(([title, about]) => element("li", "", element("b", "", title), `, ${about}`)),
     labelled("Personal projects", link(github)),
   ];
-  const community = rows("ls community/").map((row) => element("li", "", row.join(", ")));
 
   const head = element(
     "header",
@@ -120,8 +122,10 @@ function layOut() {
     section("Work experience", ...jobs),
     section("Projects", element("ul", "", ...projects)),
     section("Education", ...studies),
-    section("Skills", element("ul", "", labelled("Languages", languages.join(", ")), ...skills)),
-    section("Community", element("ul", "", ...community)),
+    section("tree skills/", document.querySelector(".tree")),
+    section("ls community/", columns(rows("ls community/"))),
+    section("locale --spoken", columns(rows("locale --spoken"))),
+    section("ls awards/", columns(awards)),
   );
 
   all('link, meta[name="theme-color"]').forEach((made) => made.remove());
