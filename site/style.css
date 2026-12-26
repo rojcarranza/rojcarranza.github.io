@@ -34,7 +34,8 @@ a:hover {
   color: #ffd58a;
 }
 
-a:focus-visible {
+a:focus-visible,
+input:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
@@ -70,11 +71,12 @@ a:focus-visible {
   outline-offset: -4px;
 }
 
+.tabs .host:focus-visible,
 .tabs a:hover:focus-visible {
   outline-color: var(--amber);
 }
 
-.host {
+.tabs .host {
   padding: 9px 18px;
   background: var(--ground);
   color: var(--amber);
@@ -362,6 +364,56 @@ figcaption {
   letter-spacing: -0.03em;
 }
 
+.log {
+  margin-top: 36px;
+  overflow-wrap: anywhere;
+}
+
+.log:not(:empty) {
+  margin-bottom: 10px;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  scroll-margin-bottom: 24px;
+}
+
+.prompt[hidden] {
+  display: none;
+}
+
+.prompt label {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* Safari on iPhone zooms the page into a field with letters under 16px. */
+.prompt input {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--branch);
+  border-radius: 0;
+  background: transparent;
+  color: var(--bright);
+  font: inherit;
+  font-size: 16px;
+}
+
+.prompt input::placeholder {
+  color: var(--dim);
+  opacity: 1;
+}
+
+.pane.lost {
+  padding-top: clamp(40px, 9vw, 120px);
+}
+
 .pane .credit {
   margin-top: 40px;
 }
@@ -406,7 +458,7 @@ figcaption {
     padding: 11px 10px;
   }
 
-  .host {
+  span.host {
     display: none;
   }
 }

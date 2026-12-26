@@ -4,27 +4,35 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
-test("the page is in English and says so", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-});
+const pages = ["/", "/no/such/page"];
 
-test("axe finds no accessibility fault, on a phone or a computer", async ({ page }) => {
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations, `${width} pixels wide`).toEqual([]);
+test("every page is in English and says so", async ({ page }) => {
+  for (const address of pages) {
+    await page.goto(address);
+    await expect(page.locator("html"), address).toHaveAttribute("lang", "en");
   }
 });
 
-test("the page never scrolls sideways from 320 to 1,920 pixels wide", async ({ page }) => {
-  await page.goto("/");
-  // 1000 and 1001 are the two sides of the point where the layout changes.
-  for (const width of [320, 390, 768, 1000, 1001, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    const content = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(content, `${width} pixels wide`).toBeLessThanOrEqual(width);
+test("axe finds no accessibility fault, on a phone or a computer", async ({ page }) => {
+  for (const address of pages) {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(address);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations, `${address}, ${width} pixels wide`).toEqual([]);
+    }
+  }
+});
+
+test("no page scrolls sideways from 320 to 1,920 pixels wide", async ({ page }) => {
+  for (const address of pages) {
+    await page.goto(address);
+    // 1000 and 1001 are the two sides of the point where the layout changes.
+    for (const width of [320, 390, 768, 1000, 1001, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const content = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(content, `${address}, ${width} pixels wide`).toBeLessThanOrEqual(width);
+    }
   }
 });
 
@@ -78,6 +86,7 @@ test.describe("with scripts off", () => {
       await expect(section).toContainText(words);
       await expect(section).toBeInViewport();
     }
+    await expect(page.getByLabel("Type a command")).toBeHidden();
   });
 });
 

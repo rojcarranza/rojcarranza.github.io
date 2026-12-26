@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory site",
+    "start": "python3 scripts/serve.py",
     "pdf": "node scripts/pdf.js",
     "test": "playwright test"
   },

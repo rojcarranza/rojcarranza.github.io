@@ -9,6 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="prompt.js" defer></script>
 </head>
 <body>
 <header class="tabs">
@@ -244,6 +245,11 @@
 <a class="key go" href="https://www.linkedin.com/in/rojcarranza/">Message me on LinkedIn</a>
 <a class="key" href="https://github.com/rojcarranza">GitHub</a>
 </p>
+<div class="log" role="log" aria-label="Answers"></div>
+<form class="prompt" hidden>
+<label for="command">$</label>
+<input id="command" aria-label="Type a command" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+</form>
 <p class="dim credit">Layout inspired by <a href="https://jinholee.is-a.dev/">jinholee.is-a.dev</a></p>
 </section>
 </main>
