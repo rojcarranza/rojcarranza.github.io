@@ -107,7 +107,6 @@ main > * + * {
 ul,
 dl,
 dd,
-figure,
 h2,
 h3 {
   margin: 0;
@@ -134,8 +133,7 @@ h2.cmd {
 }
 
 #experience > .cmd,
-#skills > .cmd,
-#pictures > .cmd {
+#skills > .cmd {
   margin-bottom: 22px;
 }
 
@@ -189,10 +187,6 @@ h1 {
 .lead {
   font-size: 18px;
   text-wrap: balance;
-}
-
-.dim {
-  color: var(--dim);
 }
 
 .pane .keys {
@@ -288,7 +282,7 @@ h3 {
 }
 
 .job ul {
-  margin: 10px 0;
+  margin-top: 10px;
 }
 
 .job li {
@@ -338,16 +332,6 @@ dt {
   width: 15px;
   border-top: 1px solid var(--branch);
   content: "";
-}
-
-.shots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-figcaption {
-  padding-top: 8px;
 }
 
 .rows {
@@ -414,10 +398,6 @@ figcaption {
   padding-top: clamp(40px, 9vw, 120px);
 }
 
-.pane .credit {
-  margin-top: 40px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cursor {
     animation: none;
@@ -432,7 +412,6 @@ figcaption {
   .top,
   .split,
   .trio,
-  .shots,
   .job {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -493,7 +472,6 @@ figcaption {
   .cursor,
   .portrait,
   p.cmd,
-  #pictures,
   #contact,
   a[download] {
     display: none;
@@ -568,7 +546,7 @@ figcaption {
   }
 
   .numbers {
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(2, auto);
     gap: 14pt;
   }
 
@@ -596,7 +574,7 @@ figcaption {
   }
 
   .job ul {
-    margin: 3pt 0;
+    margin-top: 3pt;
   }
 
   .job li {
