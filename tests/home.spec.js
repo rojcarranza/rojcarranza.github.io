@@ -7,6 +7,11 @@ import { cvPdf } from "../cv/build.js";
 
 const pages = ["/", "/no/such/page"];
 
+// axe lets large letters pass at 3 to 1. VISION.md asks 4.5 to 1 of all text.
+const contrast = {
+  checks: { "color-contrast": { options: { contrastRatio: { large: { expected: 4.5 } } } } },
+};
+
 test("every page is in English and says so", async ({ page }) => {
   for (const address of pages) {
     await page.goto(address);
@@ -19,10 +24,48 @@ test("axe finds no accessibility fault, on a phone or a computer", async ({ page
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(address);
-      const { violations } = await new AxeBuilder({ page }).analyze();
+      const { violations } = await new AxeBuilder({ page }).options(contrast).analyze();
       expect(violations, `${address}, ${width} pixels wide`).toEqual([]);
     }
   }
+});
+
+test("the Tab key reaches every link and field in order, in view and outlined", async ({ page }) => {
+  for (const address of pages) {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(address);
+      const stops = await page.locator("a:visible, input:visible").all();
+      expect(stops.length, address).toBeGreaterThan(0);
+      for (const stop of stops) {
+        await page.keyboard.press("Tab");
+        await expect(stop, `${address}, ${width} pixels wide`).toBeFocused();
+        await expect(stop).toBeInViewport();
+        await expect(stop).not.toHaveCSS("outline-style", "none");
+      }
+    }
+  }
+});
+
+test("with the keyboard alone, a visitor gets from a wrong address to the CV, a section and the prompt", async ({ page }) => {
+  const tabTo = async (target) => {
+    for (let count = 0; count < 30; count += 1) {
+      await page.keyboard.press("Tab");
+      if (await target.evaluate((element) => element === document.activeElement)) return;
+    }
+    throw new Error(`30 presses of Tab never reached ${target}`);
+  };
+  await page.goto("/no/such/page");
+  await tabTo(page.getByRole("link", { name: "Go to my CV" }));
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/");
+  await tabTo(page.getByRole("navigation").getByRole("link", { name: "skills" }));
+  await page.keyboard.press("Enter");
+  await expect(page.locator("section:target")).toHaveAttribute("id", "skills");
+  await tabTo(page.getByLabel("Type a command"));
+  await page.keyboard.type("help");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("log")).toContainText("Commands:");
 });
 
 test("no page scrolls sideways from 320 to 1,920 pixels wide", async ({ page }) => {
