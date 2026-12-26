@@ -43,8 +43,40 @@ test("a visit asks no other site for anything, and every file is found", async (
 test.describe("with scripts off", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the name still shows", async ({ page }) => {
+  test("the whole CV still shows, and each menu link leads to its section", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Roj Carranza");
+    for (const [name, words] of [
+      ["whoami", "Senior Software Engineer"],
+      ["experience", "Zeenoh"],
+      ["skills", "Spring Boot"],
+      ["education", "Bachelor of Science"],
+      ["contact", "Message me on LinkedIn"],
+    ]) {
+      await page.getByRole("navigation").getByRole("link", { name }).click();
+      const section = page.locator("section:target");
+      await expect(section).toContainText(words);
+      await expect(section).toBeInViewport();
+    }
   });
+});
+
+test("the contact part leads to Roj's own LinkedIn and GitHub accounts", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "Message me on LinkedIn" })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/rojcarranza/",
+  );
+  await expect(contact.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/rojcarranza",
+  );
+});
+
+test("the page holds no phone number and no email address", async ({ page }) => {
+  await page.goto("/");
+  const source = await page.content();
+  expect(source).not.toMatch(/tel:|mailto:/i);
+  expect(source).not.toMatch(/[\w.+-]+@[\w-]+\.\w/);
+  expect(source).not.toMatch(/\d(?:[ ().-]*\d){8,}/);
 });
