@@ -102,7 +102,7 @@ test("the page holds no phone number and no email address", async ({ page }) => 
   expect(source).not.toMatch(/\d(?:[ ().-]*\d){8,}/);
 });
 
-async function wordsOf(pdf) {
+async function textOf(pdf) {
   const task = getDocument({ data: new Uint8Array(pdf) });
   const document = await task.promise;
   const pages = [];
@@ -111,7 +111,7 @@ async function wordsOf(pdf) {
     pages.push(items.map((item) => item.str + (item.hasEOL ? "\n" : "")).join(""));
   }
   await task.destroy();
-  return pages.join(" ").split(/\s+/).filter(Boolean);
+  return pages.join(" ").replace(/\s+/g, " ");
 }
 
 test.describe("saving the CV with scripts off", () => {
@@ -119,11 +119,14 @@ test.describe("saving the CV with scripts off", () => {
 
   test("the button saves the whole CV as a PDF", async ({ page }) => {
     await page.goto("/");
+    const button = page.getByRole("link", { name: "Save as PDF" });
+    // Playwright's Chromium has no PDF viewer and saves the file even without this mark; a visitor's Chrome opens it.
+    await expect(button).toHaveAttribute("download");
     const saving = page.waitForEvent("download");
-    await page.getByRole("link", { name: "Save as PDF" }).click();
+    await button.click();
     const download = await saving;
     expect(download.suggestedFilename()).toBe("roj-carranza-cv.pdf");
-    const words = (await wordsOf(await readFile(await download.path()))).join(" ");
+    const text = await textOf(await readFile(await download.path()));
     for (const part of [
       "Roj Carranza",
       "https://www.linkedin.com/in/rojcarranza/",
@@ -134,7 +137,7 @@ test.describe("saving the CV with scripts off", () => {
       "Azure Fundamentals",
       "Coach and Mentor Award",
     ]) {
-      expect(words).toContain(part);
+      expect(text).toContain(part);
     }
   });
 });
@@ -143,7 +146,9 @@ test.describe("saving the CV with scripts off", () => {
 test("the PDF holds the same words as the page prints now", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "only Chrome can print a page to a file here");
   await page.goto("/", { waitUntil: "networkidle" });
-  const saved = await wordsOf(await readFile("site/roj-carranza-cv.pdf"));
-  const now = await wordsOf(await page.pdf({ preferCSSPageSize: true }));
+  // A PDF stores where letters stand, not spaces, so the spaces read back differ between Chrome versions.
+  const letters = async (pdf) => (await textOf(pdf)).replaceAll(" ", "");
+  const saved = await letters(await readFile("site/roj-carranza-cv.pdf"));
+  const now = await letters(await page.pdf({ preferCSSPageSize: true }));
   expect(saved, "run `npm run pdf` after changing the page's words").toEqual(now);
 });
