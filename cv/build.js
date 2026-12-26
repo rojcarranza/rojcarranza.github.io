@@ -46,6 +46,8 @@ function layOut() {
   };
 
   const [name, place] = cutAtLastComma(text("#whoami .lead"));
+  const role = text(".job h3");
+  document.title = `${name}, ${role}`;
   const portrait = element("img");
   portrait.src = "/cv/portrait.jpg";
   portrait.alt = name;
@@ -80,7 +82,7 @@ function layOut() {
       "div",
       "",
       element("h1", "", name),
-      element("p", "role", text("h1")),
+      element("p", "role", role),
       element(
         "ul",
         "contact",
