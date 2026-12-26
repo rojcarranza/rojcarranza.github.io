@@ -91,7 +91,7 @@ Roj hands them to whoever builds the site, and each goes online only after Roj's
 
 | Done | # | Piece | Needs | Rules | Check | Done when |
 |---|---|---|---|---|---|---|
-| [ ] | 1 | An empty home page in the terminal look, built and put online by GitHub | - | none | The site's build and page checks on the pull request | The home page is live at its address |
+| [x] | 1 | An empty home page in the terminal look, built and put online by GitHub | - | none | The site's build and page checks on the pull request | The home page is live at its address |
 | [ ] | 2 | The CV: job title, key numbers, experience, skills, education, certificates, awards, contact with both links, and the layout credit | 1 | none | The same checks, and Roj's yes to the words | A visitor can read the whole career and knows how to write |
 | [ ] | 3 | The portrait and the pictures from work, with descriptions, sized for phone and computer | 2 | none | The same checks, and Roj's yes to each picture | The pictures load fast, and none shows a colleague up close who has not agreed |
 | [ ] | 4 | The PDF version of the CV | 2 | none | The PDF is opened and read page by page | A visitor can save the CV and print it |

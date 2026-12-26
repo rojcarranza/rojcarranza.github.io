@@ -15,3 +15,12 @@ A project whose `VISION.md` says `Size: small` has that one document.
 - A piece is done when its row in the build plan is marked `[x]`, its check passes, and `sh scripts/proofs.sh` accepts every rule it names. Never claim more than that output shows.
 - Only the owner drops or changes a rule to prove, by merging a pull request with documents alone.
 - Never edit this section, `scripts/plan-first.sh`, `scripts/proofs.sh` or `.github/workflows/plan-first.yml` to get past a refusal.
+
+## The site
+
+- `site/` is the whole website, in plain HTML and CSS with no build step. Every file in it goes online, and nothing outside it does.
+- `npm ci` installs the page checks. `npm test -- --project=chrome` runs them in the Chrome you have.
+- `npx playwright install firefox webkit` adds the other two browsers. The pull request runs all three.
+- `npm start` shows the site at `http://127.0.0.1:4173`.
+- `.github/workflows/site.yml` checks every pull request, and publishes `site/` after a merge into main.
+- Load nothing from another site: fonts and pictures live in `site/`.
