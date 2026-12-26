@@ -31,7 +31,8 @@ There is no single page to send someone who asks about them.
 ## Appetite
 
 One small first version: the CV, in English, on one page.
-The featured projects wait until Roj calls them ready.
+The saved CV also names awards and work projects that are already public, and links to GitHub for personal ones.
+The featured projects, with their own descriptions, wait until Roj calls them ready.
 The blog and its first article follow once the CV is online.
 A switch to Dutch and an own domain also come later, and the first version leaves room for both.
 Anything that would delay that version waits for a later one.
@@ -97,4 +98,5 @@ Roj hands them to whoever builds the site, and each goes online only after Roj's
 | [x] | 4 | The PDF version of the CV | 2 | none | The PDF is opened and read page by page | A visitor can save the CV and print it |
 | [x] | 5 | The prompt at the end, and the page for a wrong address | 2 | none | The same checks, each command typed once, and one visit with scripts off | A visitor can type a section's name and land there, and a wrong address leads back to the CV |
 | [x] | 7 | A headline and profile that cover DevOps and AI, the certificates near the top with links to their records, an email address, and a shorter page: no layout credit, awards, tools under each job or pictures from work | 2, 4, 5 | none | The same checks, and Roj's yes to the words | A visitor sees at once that Roj builds software, pipelines and AI workflows, and can write by email |
-| [ ] | 6 | The last look: speed, keyboard, phone and computer | 2, 3, 4, 5, 7 | none | Lighthouse, axe and a look in three browsers | Every line under "Done when" is ticked |
+| [x] | 8 | The PDF in the structure of Roj's own CV document: photo and links, profile, certificates, work experience, projects, education, skills, community, languages and awards | 4, 7 | none | The PDF is opened and read page by page, and Roj's yes to its look and photo | The saved CV reads like a professional CV on paper |
+| [ ] | 6 | The last look: speed, keyboard, phone and computer | 2, 3, 4, 5, 7, 8 | none | Lighthouse, axe and a look in three browsers | Every line under "Done when" is ticked |

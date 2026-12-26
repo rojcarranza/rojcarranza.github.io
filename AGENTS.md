@@ -21,7 +21,7 @@ A project whose `VISION.md` says `Size: small` has that one document.
 - `site/` is the whole website, in plain HTML and CSS with no build step. One small script, `site/prompt.js`, runs the prompt at the end, and everything else works without it. Every file in it goes online, and nothing outside it does.
 - `npm ci` installs the page checks. `npm test -- --project=chrome` runs them in the Chrome you have.
 - `npx playwright install firefox webkit` adds the other two browsers. The pull request runs all three.
-- `npm run pdf` saves the home page's print look as `site/roj-carranza-cv.pdf`. Run it after any change to what the page prints, read the pages, and commit the file; a check fails when its words differ from the page's.
+- `cv/` lays the home page's words out as the CV that visitors download. `npm run pdf` saves it as `site/roj-carranza-cv.pdf`. Run it after any change to the career words or to `cv/`, read the pages, and commit the file; a check fails when its words are out of date.
 - `npm start` shows the site at `http://127.0.0.1:4173`, and answers a wrong address with `site/404.html` as GitHub Pages does.
 - `.github/workflows/site.yml` checks every pull request, and publishes `site/` after a merge into main.
 - Load nothing from another site: fonts and pictures live in `site/`.
