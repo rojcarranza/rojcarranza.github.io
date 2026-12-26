@@ -18,11 +18,14 @@
 <a href="#experience">1:experience</a>
 <a href="#skills">2:skills</a>
 <a href="#education">3:education</a>
-<a href="#contact">4:contact</a>
+<a href="#pictures">4:pictures</a>
+<a href="#contact">5:contact</a>
 </nav>
 </header>
 <main>
-<section class="pane" id="whoami">
+<section class="pane top" id="whoami">
+<img class="portrait" src="pictures/portrait.png" width="600" height="800" alt="Roj with a microphone, drawn in amber dots">
+<div>
 <p class="cmd">whoami</p>
 <p class="lead">Roj Carranza, the Netherlands</p>
 <h1>Senior Software <span class="last">Engineer<span class="cursor" aria-hidden="true"></span></span></h1>
@@ -32,6 +35,7 @@
 <a class="key go" href="https://www.linkedin.com/in/rojcarranza/">Message me on LinkedIn</a>
 <a class="key" href="https://github.com/rojcarranza">GitHub</a>
 </p>
+</div>
 </section>
 <section class="pane" aria-label="In numbers">
 <p class="cmd">uptime</p>
@@ -213,6 +217,25 @@
 </dl>
 </section>
 </div>
+<section class="pane" id="pictures">
+<h2 class="cmd">open pictures/</h2>
+<div class="shots">
+<figure>
+<picture>
+<source media="(max-width: 600px)" srcset="pictures/hackathon-640.webp">
+<img src="pictures/hackathon-800.webp" width="800" height="533" loading="lazy" alt="Roj with a microphone beside a screen that reads 2023 MITDC Hackathon">
+</picture>
+<figcaption>The 2023 hackathon finals at Manulife.</figcaption>
+</figure>
+<figure>
+<picture>
+<source media="(max-width: 600px)" srcset="pictures/room-640.webp">
+<img src="pictures/room-800.webp" width="800" height="533" loading="lazy" alt="Two presenters in front of a full room of seated people">
+</picture>
+<figcaption>A full room at a Manulife team session.</figcaption>
+</figure>
+</div>
+</section>
 <section class="pane" id="contact">
 <p class="cmd">cat contact.txt</p>
 <h2 class="invite">Let's collaborate and make a positive impact together.</h2>

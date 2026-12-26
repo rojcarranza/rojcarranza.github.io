@@ -105,6 +105,7 @@ main > * + * {
 ul,
 dl,
 dd,
+figure,
 h2,
 h3 {
   margin: 0;
@@ -131,8 +132,27 @@ h2.cmd {
 }
 
 #experience > .cmd,
-#skills > .cmd {
+#skills > .cmd,
+#pictures > .cmd {
   margin-bottom: 22px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 44px;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The portrait is 150 dots wide. Its width stays a multiple of that, or the dots blur into stripes. */
+.portrait {
+  width: 300px;
+  image-rendering: pixelated;
 }
 
 h1 {
@@ -318,6 +338,16 @@ dt {
   content: "";
 }
 
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+figcaption {
+  padding-top: 8px;
+}
+
 .rows {
   display: grid;
   gap: 10px;
@@ -347,10 +377,20 @@ dt {
     padding: 22px 18px 28px;
   }
 
+  .top,
   .split,
   .trio,
+  .shots,
   .job {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top {
+    gap: 26px;
+  }
+
+  .portrait {
+    width: 150px;
   }
 
   .split > * + * {
