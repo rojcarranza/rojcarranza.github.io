@@ -1,5 +1,6 @@
 // Lays the words of the home page out as a CV on paper, so the site and the PDF share one text.
-// Only the projects and awards stand here: the home page leaves them out to stay short.
+// The home page leaves out the projects and awards, so those come from projects-and-awards.html.
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const origin = "http://cv.invalid";
@@ -13,13 +14,13 @@ export async function cvPdf(page) {
     return route.fulfill({ path: file(path.startsWith("/cv/") ? `..${path}` : `../site${path}`) });
   });
   await page.goto(`${origin}/`);
-  await page.evaluate(layOut);
+  await page.evaluate(layOut, await readFile(file("projects-and-awards.html"), "utf8"));
   await page.waitForFunction(() => document.styleSheets.length === 1);
   await page.evaluate(() => Promise.all([document.fonts.ready, document.images[0].decode()]));
   return page.pdf({ preferCSSPageSize: true, tagged: true, outline: true });
 }
 
-function layOut() {
+function layOut(projectsAndAwards) {
   const all = (selector, from = document) => [...from.querySelectorAll(selector)];
   const text = (selector, from = document) => {
     const found = from.querySelector(selector);
@@ -32,17 +33,6 @@ function layOut() {
     made.append(...children);
     return made;
   };
-  const workProjects = [
-    ["Manulife Move", "Health and fitness, Manulife"],
-    ["Manulife Online", "Insurance, Manulife"],
-    ["Electronic Point of Sale", "Insurance sales, Manulife"],
-    ["Qnect", "Business insurance for QBE, DXC Technology"],
-  ];
-  const awards = [
-    ["Coach and Mentor Award", "Manulife University Asia, 2019"],
-    ["Third of 30 teams", "Microsoft Openness Hackathon"],
-    ["First place, Java problem solving", "Technological Institute of the Philippines, 2009"],
-  ];
   const cutAtLastComma = (words) => [words.slice(0, words.lastIndexOf(",")), words.slice(words.lastIndexOf(",") + 2)];
   const rows = (command) => {
     const heading = all("h2.cmd").find((h2) => h2.textContent === command);
@@ -50,7 +40,6 @@ function layOut() {
     return all(".rows > div", heading.parentElement).map((row) => [text("dt", row), text("dd", row)]);
   };
   const section = (name, ...children) => element("section", "", element("h2", "", name), ...children);
-  const labelled = (label, ...words) => element("li", "", element("b", "", `${label}: `), ...words);
   const link = (href) => {
     const made = element("a", "", href.replace(/^(https:\/\/(www\.)?|mailto:)|\/$/g, ""));
     made.href = href;
@@ -88,10 +77,7 @@ function layOut() {
   );
   all("b", certificates).forEach((title) => title.after(","));
   const github = document.querySelector('#whoami a[href*="github.com"]').href;
-  const projects = [
-    ...workProjects.map(([title, about]) => element("li", "", element("b", "", title), `, ${about}`)),
-    labelled("Personal projects", link(github)),
-  ];
+  const extras = new DOMParser().parseFromString(projectsAndAwards, "text/html");
 
   const head = element(
     "header",
@@ -120,12 +106,12 @@ function layOut() {
     section("Profile", element("p", "", `${text("#whoami h1 ~ .lead")} ${building}, ${leading.replace(" ", "\u00a0")}.`)),
     section("Certificates", certificates),
     section("Work experience", ...jobs),
-    section("Projects", element("ul", "", ...projects)),
+    section("Projects", extras.querySelector("ul")),
     section("Education", ...studies),
     section("tree skills/", document.querySelector(".tree")),
     section("ls community/", columns(rows("ls community/"))),
     section("locale --spoken", columns(rows("locale --spoken"))),
-    section("ls awards/", columns(awards)),
+    section("ls awards/", extras.querySelector("dl")),
   );
 
   all('link, meta[name="theme-color"]').forEach((made) => made.remove());
