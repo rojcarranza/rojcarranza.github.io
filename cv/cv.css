@@ -136,6 +136,13 @@ section > ul,
   break-inside: avoid;
 }
 
+/* Chrome draws positioned elements, such as the skills, after the rest of their layer. With a layer for each
+   section and each group of skills, programs that read the PDF as it is drawn keep skills with their heading. */
+section,
+.tree > li {
+  isolation: isolate;
+}
+
 .tree {
   columns: 3;
   column-gap: 16pt;
