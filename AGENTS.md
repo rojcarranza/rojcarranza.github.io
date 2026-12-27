@@ -21,7 +21,8 @@ A project whose `VISION.md` says `Size: small` has that one document.
 - `site/` is the whole website, in plain HTML and CSS with no build step. One small script, `site/prompt.js`, runs the prompt at the end, and everything else works without it. Every file in it goes online, and nothing outside it does.
 - `npm ci` installs the page checks. `npm test -- --project=chrome` runs them in the Chrome you have.
 - `npx playwright install firefox webkit` adds the other two browsers. The pull request runs all three.
-- `cv/` lays the home page's words out as the CV that visitors download. `npm run pdf` saves it as `site/roj-carranza-cv.pdf`. Run it after any change to the career words or to `cv/`, read the pages, and commit the file; a check fails when its words are out of date.
+- `cv/` lays the home page's words out as the CV that visitors download. The projects and awards, which the page leaves out, stand in `cv/projects-and-awards.html`. `npm run pdf` saves it as `site/roj-carranza-cv.pdf`. Run it after any change to the career words or to `cv/`, read the pages, and commit the file; a check fails when its words are out of date.
+- Two comments, such as `<!-- cv:jobs -->` and `<!-- /cv:jobs -->`, stand around each part of the CV, so that a program can bring one part up to date and leave the rest as it is. Keep both, each on a line of its own, and put a new line of the CV between them.
 - `npm start` shows the site at `http://127.0.0.1:4173`, and answers a wrong address with `site/404.html` as GitHub Pages does.
 - `.github/workflows/site.yml` checks every pull request, and publishes `site/` after a merge into main.
 - Load nothing from another site: fonts and pictures live in `site/`.
