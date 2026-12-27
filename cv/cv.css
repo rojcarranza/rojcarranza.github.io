@@ -95,9 +95,6 @@ h2::before {
 }
 
 article {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 6mm;
   break-inside: avoid;
 }
 
@@ -105,19 +102,13 @@ article + article {
   margin-top: 9pt;
 }
 
-article > * {
-  grid-column: 1 / -1;
-}
-
 h3 {
-  grid-column: 1;
   color: var(--amber);
   font-size: 9.8pt;
   font-weight: 700;
 }
 
 .when {
-  grid-column: 2;
   color: var(--dim);
 }
 

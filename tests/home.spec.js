@@ -167,7 +167,8 @@ test("every page holds no phone number, and no email address but the one Roj cho
   }
 });
 
-async function textOf(pdf) {
+// One line for each row of words on the page.
+async function rowsOf(pdf) {
   const task = getDocument({ data: new Uint8Array(pdf) });
   const document = await task.promise;
   const pages = [];
@@ -176,8 +177,10 @@ async function textOf(pdf) {
     pages.push(items.map((item) => item.str + (item.hasEOL ? "\n" : "")).join(""));
   }
   await task.destroy();
-  return pages.join(" ").replace(/\s+/g, " ");
+  return pages.join("\n");
 }
+
+const textOf = async (pdf) => (await rowsOf(pdf)).replace(/\s+/g, " ");
 
 test.describe("saving the CV with scripts off", () => {
   test.use({ javaScriptEnabled: false });
@@ -229,4 +232,17 @@ test("the PDF draws its words in reading order, so each skill follows its group'
   const drawn = withoutMarks(await lettersOf(await readFile("site/roj-carranza-cv.pdf")));
   await cvPdf(page);
   expect(drawn).toEqual(withoutMarks(await page.locator("body").textContent()));
+});
+
+// Roj chose this place for the dates: software that reads a page in columns can take dates at the right as a
+// column of their own, and then mixes up the jobs.
+test("each job's dates stand on a row of their own under its title in the PDF", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "the saved file is the same in every browser");
+  const rows = (await rowsOf(await readFile("site/roj-carranza-cv.pdf"))).replace(/ *\n */g, "\n");
+  await page.goto("/");
+  const jobs = await page.locator(".job").evaluateAll((all) =>
+    all.map((job) => ["h3", ".when", "h3 + p"].map((part) => job.querySelector(part).textContent.trim()).join("\n")),
+  );
+  expect(jobs).not.toHaveLength(0);
+  for (const titleDatesEmployer of jobs) expect(rows).toContain(`\n${titleDatesEmployer}\n`);
 });
