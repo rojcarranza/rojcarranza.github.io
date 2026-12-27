@@ -209,12 +209,24 @@ test.describe("saving the CV with scripts off", () => {
   });
 });
 
+// A PDF stores where letters stand, not spaces, so the spaces read back differ between Chrome versions.
+const lettersOf = async (pdf) => (await textOf(pdf)).replaceAll(" ", "");
+
 // Only words Roj approved go online, and the PDF is a saved copy that a later edit of the page can leave behind.
 test("the PDF holds the same words as the page gives it now", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "only Chrome can print a page to a file here");
-  // A PDF stores where letters stand, not spaces, so the spaces read back differ between Chrome versions.
-  const letters = async (pdf) => (await textOf(pdf)).replaceAll(" ", "");
-  const saved = await letters(await readFile("site/roj-carranza-cv.pdf"));
-  const now = await letters(await cvPdf(page));
+  const saved = await lettersOf(await readFile("site/roj-carranza-cv.pdf"));
+  const now = await lettersOf(await cvPdf(page));
   expect(saved, "run `npm run pdf` after changing the page's words").toEqual(now);
+});
+
+// Programs that sort CVs may take the words in the order the PDF draws them, and Chrome draws some styled
+// parts last. A skill drawn far from its heading loses its group.
+test("the PDF draws its words in reading order, so each skill follows its group's heading", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chrome can print a page to a file here");
+  // The style adds "$" before headings and "-" before list items, which are not in the page's own text.
+  const withoutMarks = (words) => words.replace(/[\s$-]/g, "");
+  const drawn = withoutMarks(await lettersOf(await readFile("site/roj-carranza-cv.pdf")));
+  await cvPdf(page);
+  expect(drawn).toEqual(withoutMarks(await page.locator("body").textContent()));
 });
